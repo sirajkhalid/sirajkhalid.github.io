@@ -1,180 +1,54 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Scripting / Game — Siraj Khalid</title>
-  <meta name="description" content="Playable Unity WebGL Pokémon battle prototype embedded in Siraj Khalid’s portfolio." />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root{
-      --bg:#0b0b0b; --fg:#eaeaea; --muted:#9b9b9b; --line:rgba(234,234,234,0.12);
-      --maxw:1400px;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0;background:var(--bg);color:var(--fg);
-      font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;
-      opacity:0;transition:opacity .35s ease;
-    }
-    body.ready{opacity:1}
-
-    /* Header */
-    .topbar{
-      position:sticky;top:0;z-index:50;
-      backdrop-filter:saturate(150%) blur(8px);
-      background:rgba(11,11,11,0.6);
-      border-bottom:1px solid var(--line)
-    }
-    .wrap{max-width:var(--maxw);margin:0 auto;padding:12px 18px}
-    .header-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand h1{margin:0;font-weight:800;letter-spacing:.02em;font-size:22px}
-    .brand .role{
-      display:block;color:var(--muted);font-size:12px;
-      letter-spacing:.12em;text-transform:uppercase;margin-top:2px
-    }
-
-    nav.navlinks{display:flex;align-items:center;gap:10px}
-    .chip,.icon{transition:transform .15s ease, background .2s ease}
-    .chip{
-      display:inline-block;font-size:14px;padding:8px 12px;border-radius:999px;
-      text-decoration:none;color:var(--fg);
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.18)
-    }
-    .chip:hover{background:rgba(255,255,255,0.12); transform:translateY(-1px) scale(1.02)}
-    .icon{
-      width:34px;height:34px;border-radius:999px;display:grid;place-items:center;
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.18)
-    }
-    .icon:hover{background:rgba(255,255,255,0.12); transform:translateY(-1px) scale(1.02)}
-    .icon svg{width:18px;height:18px;fill:var(--fg)}
-
-    /* Page */
-    main{max-width:var(--maxw);margin:18px auto 50px;padding:0 18px}
-    h2{margin:0 0 8px 0;font-size:18px}
-    p.muted{color:var(--muted);margin:0 0 14px 0}
-
-    /* Game frame */
-    .frame-wrap{
-      position:relative;width:100%;
-      aspect-ratio:16/9;
-      background:#111;border:1px solid var(--line);
-      border-radius:14px;overflow:hidden;
-    }
-    iframe.unity{
-      position:absolute;inset:0;width:100%;height:100%;
-      border:0;display:block;background:#000;
-    }
-
-    /* Controls */
-    .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-    .btn{
-      display:inline-flex;align-items:center;gap:8px;
-      padding:9px 12px;border-radius:10px;
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.18);
-      color:var(--fg);text-decoration:none;cursor:pointer;
-      transition:transform .15s ease, background .2s ease
-    }
-    .btn:hover{background:rgba(255,255,255,0.12); transform:translateY(-1px) scale(1.02)}
-    .right{margin-left:auto;display:flex;gap:8px}
-
-    .tiny{color:var(--muted);font-size:12px;margin-top:8px}
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Pokémon Battle System — Siraj Khalid</title>
+  <meta name="description" content="A turn-based battle prototype built in Unity and playable in your browser.">
+  <link rel="icon" href="../../monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <script src="../../site.js" defer></script>
 </head>
-
-<body>
-  <header class="topbar">
-    <div class="wrap header-row">
-      <div class="brand">
-        <h1>Siraj Khalid</h1>
+<body id="top" class="interior">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="logo" href="../../index.html" aria-label="Siraj Khalid, portfolio">
+        <span class="name">Siraj Khalid</span>
         <span class="role">Concept Artist</span>
-      </div>
-
-      <nav class="navlinks">
-        <a class="chip" href="/">Home</a>
-        <a class="chip" href="/about.html">About</a>
-        <a class="chip" href="/resume.html">Resume</a>
-        <a class="chip" href="/contact.html">Contact</a>
-        <a class="chip" href="/scripting/">Games</a>
-
-        <a class="icon" href="https://www.linkedin.com/in/sirajkhalid/" target="_blank" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24">
-            <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-9.79 16H6.2V10.2h3.01V19ZM7.7 8.97a1.74 1.74 0 1 1 0-3.49 1.74 1.74 0 0 1 0 3.49ZM19 19h-3v-4.49c0-1.07-.02-2.45-1.49-2.45-1.49 0-1.72 1.16-1.72 2.37V19Z"/>
-          </svg>
-        </a>
+      </a>
+      <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
+      <nav aria-label="Main" id="navigation">
+        <a href="../../index.html">Portfolio</a>
+        <a href="../../scripting/index.html" aria-current="page">Games</a>
+        <a href="../../about.html">About</a>
+        <a href="../../resume.html">Resume</a>
       </nav>
+      <a class="contact-link" href="../../contact.html">Contact <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
   </header>
 
-  <main>
-    <h2>Pokémon Battle Prototype</h2>
-    <p class="muted">
-      A classic turn-based Pokémon-style battle system built in Unity and deployed as WebGL.
-    </p>
-
-    <div class="frame-wrap" id="gameWrap">
-      <iframe
-        id="unityFrame"
-        class="unity"
-        src="/scripting/pokemon/game/index.html?v=1"
-        title="Pokémon WebGL Build"
-        allow="autoplay; fullscreen"
-        allowfullscreen
-        loading="eager">
-      </iframe>
+  <main id="main" class="wrap page game pokemon">
+    <a class="return" href="../index.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Games</a>
+    <h1>Pokémon Battle System</h1>
+    <p>A turn-based battle prototype built in Unity and playable in your browser.</p>
+    <iframe class="unity" src="game/index.html?v=1" title="Pokémon Battle System WebGL build" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div class="playbar">
+      <span>Click inside the game to use your keyboard.</span>
+      <button id="fullscreen">Fullscreen <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg></button>
+      <a href="game/index.html" target="_blank" rel="noopener">Open in new tab <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
 
-    <div class="bar">
-      <span class="tiny">Click inside the game to capture keyboard input.</span>
-      <div class="right">
-        <button class="btn" id="btnFullscreen">Fullscreen</button>
-        <a class="btn" href="/scripting/pokemon/game/index.html" target="_blank">Open in new tab</a>
-      </div>
-    </div>
-
-    <p class="tiny">
-      After rebuilding, bump the <code>?v=</code> number to clear browser cache.
-    </p>
   </main>
 
-  <footer class="wrap" style="color:var(--muted);font-size:13px;margin-bottom:50px">
-    © <span id="year"></span> Siraj Khalid
+  <footer class="wrap site-footer">
+    <span>© <span id="year"></span> Siraj Khalid</span>
+    <a href="mailto:sirajkhalid10@gmail.com">sirajkhalid10@gmail.com</a>
+    <a href="https://www.linkedin.com/in/sirajkhalid/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="circle" href="#top" aria-label="Back to top"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </footer>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', ()=>document.body.classList.add('ready'));
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const btn = document.getElementById('btnFullscreen');
-    const frame = document.getElementById('unityFrame');
-
-    btn.addEventListener('click', async () => {
-      try {
-        if (document.fullscreenElement) {
-          await document.exitFullscreen();
-        } else {
-          await frame.requestFullscreen();
-        }
-      } catch {
-        window.open('/scripting/pokemon/game/index.html', '_blank');
-      }
-    });
-
-    const wrap = document.getElementById('gameWrap');
-    const resize = () => {
-      const w = wrap.clientWidth;
-      wrap.style.minHeight = Math.max(w * 9 / 16, 420) + 'px';
-    };
-    resize();
-    window.addEventListener('resize', resize);
-  </script>
 </body>
 </html>

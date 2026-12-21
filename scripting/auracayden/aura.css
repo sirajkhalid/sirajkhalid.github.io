@@ -1,0 +1,172 @@
+.aura {
+  --aqua: #7de3e6;
+  --section-gap: clamp(32px, 4vw, 54px);
+  max-width: 1180px;
+  padding-top: 15px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  margin: 4px 0 12px;
+}
+.intro-copy { position: relative; z-index: 1; }
+.intro h1 { width: min(314px, 90%); }
+.intro p { max-width: 50ch; font-size: 15px; }
+.intro .project-meta { font-size: 13px; font-weight: 600; color: var(--text); margin: 4px 0 18px; }
+.project-meta span { color: var(--aqua); margin: 0 7px; }
+.duel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(218px, 21vw, 268px);
+  background: radial-gradient(ellipse at 55% 43%, #23323788, #0b0b0b 74%),
+              url("../../previews/Background_basic.webp") center 72% / cover;
+  mask-image: linear-gradient(to right, transparent, black 14%, black 96%, transparent),
+              linear-gradient(transparent, black 11%, black 70%, transparent);
+  mask-composite: intersect;
+}
+.duel img { position: absolute; inset: 0 auto auto 0; width: 100%; height: 124%; object-fit: contain; object-position: 50% 0; }
+.chapter-bar, .chapters, .motion { display: flex; align-items: center; }
+.chapter-bar {
+  position: sticky;
+  top: var(--header);
+  z-index: 2;
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+  gap: 24px;
+  justify-content: space-between;
+}
+.chapters { gap: clamp(18px, 2.3vw, 38px); }
+.chapters a { font-weight: 500; font-size: 14px; padding: 18px 0; color: var(--sub); position: relative; }
+.chapters a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--aqua);
+  transform: scaleX(0);
+  transition: transform .2s;
+}
+.chapters a[aria-current]::after { transform: scaleX(1); }
+.chapters a[aria-current], .chapters a:hover, .motion:hover { color: white; }
+.motion {
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  border-radius: 30px;
+  background: #ffffff08;
+}
+.motion:hover { background: #ffffff14; }
+.motion[hidden], .motion:not(.paused) svg:nth-child(2), .motion.paused svg:first-child { display: none; }
+.motion svg { width: 15px; height: 15px; stroke-width: 2.2; }
+.chapter { padding-top: var(--section-gap); scroll-margin-top: 58px; }
+.chapter + .chapter { border-top: 1px solid var(--line); margin-top: var(--section-gap); }
+.chapter-bar + .chapter { padding-top: 28px; }
+.chapter h2 { font-size: clamp(21px, 2vw, 28px); letter-spacing: -.03em; }
+.chapter > p { font-size: 15px; max-width: 82ch; }
+.examples, .concepts {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 28px 22px;
+}
+.examples + .examples { margin-top: 32px; }
+.routes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.aura figure { margin: 0; }
+.frame {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #141414;
+  cursor: zoom-in;
+}
+.frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--line); }
+.frame:hover::after { border-color: #ffffff50; }
+.frame img, .frame video { position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.frame svg {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #09090988;
+  border-radius: 50%;
+  height: 30px;
+  width: 30px;
+  padding: 6px;
+  color: white;
+  transition: background .2s;
+}
+.frame:hover svg { background: #090909dd; }
+.matte { background: radial-gradient(ellipse at 50% 48%, #3e494f, #1a2026 86%); }
+.isolated .frame { aspect-ratio: 1.6; }
+.attacks .frame { aspect-ratio: 1.55; background: #111; }
+.attacks img, .wide img, .stage .test-capture { filter: brightness(1.28); }
+.battle .frame { aspect-ratio: 2.07; }
+.battle img { object-fit: cover; }
+.routes .frame { aspect-ratio: 4 / 3; }
+.wide .frame { aspect-ratio: 2.35; }
+.interface .frame { aspect-ratio: 2.24; }
+.interface .frame img { object-fit: cover; }
+.interface figure:last-child .frame img { object-fit: contain; }
+.aura figcaption { padding-top: 14px; }
+.aura h3 { font-size: 17px; font-weight: 650; }
+.aura figcaption p { margin-top: 6px; font-size: 14px; line-height: 1.65; max-width: 65ch; }
+.concepts { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 22px 14px; }
+.concepts .frame { aspect-ratio: 1/1.1; }
+.concepts .frame img { padding: 12px; }
+.concepts h3 { font-size: 14px; }
+.concepts figcaption { padding-top: 9px; }
+.team { padding-bottom: 10px; }
+.team details { margin-top: 18px; }
+.team summary { cursor: pointer; font-size: 14px; font-weight: 500; width: fit-content; }
+.team dl { display: grid; grid-template-columns: 2fr 3fr; font-size: 14px; gap: 10px 20px; max-width: 850px; margin-top: 24px; }
+.team dd { color: var(--sub); margin: 0; }
+#showcase .stage { border-radius: 12px; }
+#showcase .stage img, #showcase .stage video { max-width: 100%; max-height: 100%; object-fit: contain; }
+#showcase .stage.matte img { width: 100%; height: 100%; }
+@media (max-width: 850px) {
+  .intro { grid-template-columns: 50% 50%; }
+  .intro p { font-size: 14px; }
+  .duel img { height: 100%; object-position: center; }
+  .chapters { gap: 16px; }
+  .chapters a { font-size: 13px; }
+  .examples { gap: 22px 14px; }
+  .routes { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .routes figure:last-child { grid-column: 1/-1; }
+  .routes figure:last-child .frame { aspect-ratio: 16/9; }
+  .concepts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+  .aura { padding-top: 14px; }
+  .intro { display: block; position: relative; margin-block: 10px 20px; }
+  .intro h1 { width: 48%; height: min(24vw, 150px); display: grid; align-items: center; }
+  .intro .project-meta { text-align: center; margin-bottom: 10px; font-size: 12px; }
+  .duel { position: absolute; top: 0; right: 0; width: 53%; min-height: 0; height: min(24vw, 150px); }
+  .duel img { height: 120%; }
+  .chapter-bar { gap: 10px; }
+  .chapters { overflow: auto; scrollbar-width: none; white-space: nowrap; gap: 18px; }
+  .chapters.more { mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
+  .chapters a { padding-block: 15px; }
+  .chapters a::after { bottom: 0; }
+  .motion { min-width: 35px; min-height: 35px; justify-content: center; padding: 8px; }
+  .motion span { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .motion svg { width: 17px; height: 17px; }
+  .chapter { scroll-margin-top: 49px; }
+  .chapter > p { font-size: 14px; }
+  .examples { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 16px; }
+  .frame { border-radius: 9px; }
+  .frame svg { top: 8px; right: 8px; width: 27px; height: 27px; }
+  .aura figcaption { padding-top: 11px; }
+  .aura h3 { font-size: 16px; }
+  .concepts { gap: 18px 10px; }
+  .concepts h3 { font-size: 13px; }
+  .team dl { grid-template-columns: 1fr; gap: 4px; }
+  .team dd { margin-bottom: 10px; }
+}

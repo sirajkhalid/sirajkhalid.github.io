@@ -1,0 +1,18 @@
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #09090c;
+}
+#unity-container, #unity-canvas {
+  display: block;
+  width: min(100vw, 177.7778dvh) !important;
+  height: min(100dvh, 56.25vw) !important;
+}
+#unity-container, #unity-container #unity-canvas {
+  width: min(100vw, 160dvh) !important;
+  height: min(100dvh, 62.5vw) !important;
+}
+#unity-footer { display: none; }

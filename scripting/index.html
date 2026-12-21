@@ -1,157 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Scripting — Siraj Khalid</title>
-  <meta name="description" content="Game systems and scripting projects by Siraj Khalid." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root{
-      --bg:#0b0b0b; --fg:#eaeaea; --muted:#9b9b9b; --line:rgba(234,234,234,0.12);
-      --maxw:1400px;
-    }
-    *{box-sizing:border-box}
-    body{
-      margin:0;background:var(--bg);color:var(--fg);
-      font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;
-      opacity:0;transition:opacity .35s ease;
-    }
-    body.ready{opacity:1}
-
-    /* Header */
-    .topbar{
-      position:sticky;top:0;z-index:50;
-      backdrop-filter:saturate(150%) blur(8px);
-      background:rgba(11,11,11,0.6);
-      border-bottom:1px solid var(--line)
-    }
-    .wrap{max-width:var(--maxw);margin:0 auto;padding:12px 18px}
-    .header-row{display:flex;justify-content:space-between;align-items:center}
-    .brand h1{margin:0;font-size:22px;font-weight:800}
-    .brand .role{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-
-    nav{display:flex;gap:10px}
-    .chip{
-      padding:8px 12px;border-radius:999px;
-      text-decoration:none;color:var(--fg);
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.18);
-      transition:.2s
-    }
-    .chip:hover{background:rgba(255,255,255,0.12)}
-    .chip[aria-current="page"]{background:rgba(255,255,255,0.12)}
-
-    /* Page */
-    main{max-width:var(--maxw);margin:30px auto;padding:0 18px}
-    h2{margin-bottom:6px}
-    p.muted{color:var(--muted);margin-bottom:24px}
-
-    /* Game Grid */
-    .game-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-      gap:28px;
-    }
-
-    .game-card{
-      position:relative;
-      aspect-ratio:1/1;
-      border-radius:18px;
-      overflow:hidden;
-      background:#111;
-      border:1px solid var(--line);
-      cursor:pointer;
-      transition:transform .25s ease, box-shadow .25s ease;
-    }
-
-    .game-card:hover{
-      transform:scale(1.06);
-      box-shadow:0 20px 40px rgba(0,0,0,.6);
-    }
-
-    .game-card img{
-      width:100%;height:100%;
-      object-fit:cover;
-      opacity:.85;
-    }
-
-    .overlay{
-      position:absolute;inset:0;
-      display:flex;flex-direction:column;
-      justify-content:flex-end;
-      padding:16px;
-      background:linear-gradient(to top, rgba(0,0,0,.7), transparent 60%);
-    }
-
-    .overlay h3{margin:0;font-size:18px}
-    .overlay p{margin:6px 0 0;font-size:13px;color:var(--muted)}
-
-    footer{
-      text-align:center;
-      color:var(--muted);
-      font-size:13px;
-      margin:60px 0 40px;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Games — Siraj Khalid</title>
+  <meta name="description" content="Explore Siraj Khalid’s gameplay programming, combat systems, and character art in Unreal Engine and Unity.">
+  <link rel="icon" href="../monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
 </head>
-
-<body>
-<header class="topbar">
-  <div class="wrap header-row">
-    <div class="brand">
-      <h1>Siraj Khalid</h1>
-      <span class="role">Concept Artist</span>
+<body id="top" class="interior">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="logo" href="../index.html" aria-label="Siraj Khalid, portfolio">
+        <span class="name">Siraj Khalid</span>
+        <span class="role">Concept Artist</span>
+      </a>
+      <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
+      <nav aria-label="Main" id="navigation">
+        <a href="../index.html">Portfolio</a>
+        <a href="../scripting/index.html" aria-current="page">Games</a>
+        <a href="../about.html">About</a>
+        <a href="../resume.html">Resume</a>
+      </nav>
+      <a class="contact-link" href="../contact.html">Contact <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
-    <nav>
-      <a class="chip" href="/">Home</a>
-      <a class="chip" href="/about.html">About</a>
-      <a class="chip" href="/resume.html">Resume</a>
-      <a class="chip" href="/contact.html">Contact</a>
-      <a class="chip" href="/scripting/" aria-current="page">Games</a>
-    </nav>
-  </div>
-</header>
+  </header>
 
-<main>
-  <h2>Game Systems & Scripting</h2>
-  <p class="muted">Games I did the programming/scripting for.</p>
+  <main id="main" class="wrap page games">
+    <h1>Game Systems &amp; Scripting</h1>
+    <div class="projects">
+      <a href="auracayden/index.html" class="aura-card">
+        <img class="aura-fighter" src="../previews/RefaMidPortrait.webp" alt="">
+        <img class="aura-logo" src="../previews/AuraCaydenLogo.webp" alt="">
+        <div class="overlay">
+          <h2>Aura Cayden</h2>
+            <p>My work on katana combat, traversal, enemy AI, UI, and character art in Unreal Engine 5.</p>
+        </div>
+      </a>
+      <a href="strykersrevenge/index.html">
+        <img src="../images/strykersrevenge-square.png" alt="">
+        <div class="overlay">
+          <h2>Stryker’s Revenge — Vertical Slice</h2>
+            <p>I built the tactical combat, enemy AI, and menus for this playable capstone project.</p>
+        </div>
+      </a>
+      <a href="pokemon/index.html">
+        <img src="../images/pokemonbattle-square.png" alt="">
+        <div class="overlay">
+          <h2>Pokémon Battle System</h2>
+          <p>A personal project exploring how Pokémon’s turn-based battles work.</p>
+        </div>
+      </a>
+    </div>
+    <p class="project-note">I shared Stryker’s Revenge and Pokémon Battle System in 2025. I wrote those two Unity battle systems in C# without using generative AI.</p>
+  </main>
 
-  <div class="game-grid">
-
-    <!-- Stryker's Revenge -->
-    <a class="game-card" href="/scripting/strykersrevenge/">
-      <img src="/images/strykersrevenge-square.png" alt="Stryker's Revenge">
-      <div class="overlay">
-        <h3>Stryker’s Revenge — Vertical Slice</h3>
-        <p>Senior capstone project vertical slice, this build only focuses on the battle system that I created. I also did all the UI and menus.</p>
-      </div>
-    </a>
-
-    <!-- Pokémon -->
-    <a class="game-card" href="/scripting/pokemon/">
-      <img src="/images/pokemonbattle-square.png" alt="Pokémon Battle System">
-      <div class="overlay">
-        <h3>Pokémon Battle System</h3>
-        <p>Personal project recreating Pokémon’s turn-based combat mechanics. </p>
-      </div>
-    </a>
-
-  </div>
-</main>
-
-<footer>
-  © <span id="year"></span> Siraj Khalid
-</footer>
-
-<script>
-  document.addEventListener('DOMContentLoaded',()=>{
-    document.body.classList.add('ready');
-    document.getElementById('year').textContent=new Date().getFullYear();
-  });
-</script>
+  <footer class="wrap site-footer">
+    <span>© <span id="year"></span> Siraj Khalid</span>
+    <a href="mailto:sirajkhalid10@gmail.com">sirajkhalid10@gmail.com</a>
+    <a href="https://www.linkedin.com/in/sirajkhalid/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="circle" href="#top" aria-label="Back to top"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
 </body>
 </html>

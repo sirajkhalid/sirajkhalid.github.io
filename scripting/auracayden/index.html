@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <title>Aura Cayden — Siraj Khalid</title>
+  <meta name="description" content="Gameplay clips, Blueprints, UI, and character designs from Siraj Khalid’s work on Aura Cayden at XAQT Studios.">
+  <link rel="icon" href="../../monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="aura.css">
+  <script src="../../site.js" defer></script>
+  <script src="aura.js" defer></script>
+</head>
+<body id="top" class="interior">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="logo" href="../../index.html" aria-label="Siraj Khalid, portfolio">
+        <span class="name">Siraj Khalid</span>
+        <span class="role">Concept Artist</span>
+      </a>
+      <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
+      <nav aria-label="Main" id="navigation">
+        <a href="../../index.html">Portfolio</a>
+        <a href="../../scripting/index.html" aria-current="page">Games</a>
+        <a href="../../about.html">About</a>
+        <a href="../../resume.html">Resume</a>
+      </nav>
+      <a class="contact-link" href="../../contact.html">Contact <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap page aura">
+    <a class="return" href="../index.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg> Games</a>
+    <section class="intro">
+      <div class="intro-copy">
+        <h1><img src="../../previews/AuraCaydenLogo.webp" alt="Aura Cayden"></h1>
+        <p class="project-meta">XAQT Studios <span>·</span> Unreal Engine 5 <span>·</span> 2026</p>
+        <p>I designed characters for this third-person action game and used Unreal Blueprints to work on Refa’s movement, katana combat, enemy AI, and the interface.</p>
+      </div>
+      <div class="duel">
+        <img src="media/refa-duel.webp" alt="Refa crossing blades with a Katek soldier">
+        <img src="media/katek-duel.webp" alt="">
+      </div>
+    </section>
+    <div class="chapter-bar">
+      <div class="chapters" role="navigation" aria-label="Aura Cayden sections">
+        <a href="#combat">Combat</a>
+        <a href="#grappling">Grappling</a>
+        <a href="#traversal">Traversal</a>
+        <a href="#enemies">Enemies</a>
+        <a href="#interface">Interface</a>
+        <a href="#art">Art</a>
+      </div>
+      <button type="button" class="motion" hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>
+        <span>Pause loops</span>
+      </button>
+    </div>
+
+    <section class="chapter" id="combat">
+      <h2>Katana combat</h2>
+      <p>I worked with Alvin D. Walcott Jr. and Kern Mitchell on combat. I tuned the timing and reach of Refa’s strikes so players can carry a combo from the ground into the air.</p>
+      <div class="examples isolated">
+        <figure>
+          <a class="frame matte" href="media/chain.gif" aria-label="Enlarge Mixed sword combo" data-loop="media/chain.gif">
+            <img src="media/chain.webp" loading="lazy" alt="Refa chains five katana hits against a Katek soldier.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Mixed sword combo</h3>
+            <p>I tuned the timing between two light cuts and three heavy strikes. The brief holds on impact make each hit easier to read in this sped-up capture.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame matte" href="media/launch.gif" aria-label="Enlarge Launcher to Flying Swallow" data-loop="media/launch.gif">
+            <img src="media/launch.webp" loading="lazy" alt="Refa launches a soldier and follows him into the air with a series of dashes.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Launcher to Flying Swallow</h3>
+            <p>I added a short pause at the top of the launcher so Refa and her target line up for the aerial follow-up.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="examples attacks">
+        <figure>
+          <a class="frame" href="media/heavy.gif" aria-label="Enlarge Heavy attack radius" data-loop="media/heavy.gif">
+            <img src="media/heavy.webp" loading="lazy" alt="An overhead test of two circular attacks against a group of soldiers.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Heavy attack radius</h3>
+            <p>The first swing sweeps around Refa. On the second, a shrinking ring signals the pull before the shockwave hits. I checked that each enemy takes damage only once per swing.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/slam.gif" aria-label="Enlarge The third strike" data-loop="media/slam.gif">
+            <img src="media/slam.webp" loading="lazy" alt="Refa dives after a soldier and sends him crashing into the floor.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>The third strike</h3>
+            <p>I made the last Flying Swallow drive the enemy into the ground. The dive adjusts to the distance left to fall, with a small camera shake on impact.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="grappling">
+      <h2>Organ Metal</h2>
+      <p>Refa’s mechanical arm doubles as a grappling hook. I built two moves around one button so players can choose where the fight happens.</p>
+      <div class="examples isolated">
+        <figure>
+          <a class="frame matte" href="media/hook.gif" aria-label="Enlarge Tap to close the gap" data-loop="media/hook.gif">
+            <img src="media/hook.webp" loading="lazy" alt="A cyan tether pulls Refa across the gap to a stationary soldier.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Tap to close the gap</h3>
+            <p>Refa hooks onto a soldier and travels to him. I tuned the approach and camera so the player can see where her next strike will land.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame matte" href="media/pull.gif" aria-label="Enlarge Hold to bring the enemy closer" data-loop="media/pull.gif">
+            <img src="media/pull.webp" loading="lazy" alt="Refa plants her feet and pulls a Katek toward her.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Hold to bring the enemy closer</h3>
+            <p>Holding the same input reverses the pull. Refa can stay on a safe patch of ground and draw a soldier into sword range.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="traversal">
+      <h2>Moving through Gattu City</h2>
+      <p>I built movement components for sliding, dodging, wall running, and grappling. These clips show how I connected them along a playable route.</p>
+      <div class="examples routes">
+        <figure>
+          <a class="frame" href="media/walls.mp4" aria-label="Enlarge Slide and wall jump" data-loop="media/walls.mp4">
+            <video muted loop playsinline preload="none" poster="media/walls.webp" aria-label="Refa slides, runs up a wall, and jumps between two walls."></video>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Slide and wall jump</h3>
+            <p>I made wall jumps more forgiving. The game accepts a jump up to 0.12 seconds before Refa touches the wall or 0.15 seconds after she leaves it.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/air.mp4" aria-label="Enlarge Air dodge and dash" data-loop="media/air.mp4">
+            <video muted loop playsinline preload="none" poster="media/air.webp" aria-label="Refa dodges, dashes through the air, and hooks onto a platform."></video>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Air dodge and dash</h3>
+            <p>I linked the air dodge, Flying Swallow, and grapple. In the air, a direction plus heavy attack triggers the dash. With no direction, Refa plunges.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/platform.mp4" aria-label="Enlarge Platform grapple" data-loop="media/platform.mp4">
+            <video muted loop playsinline preload="none" poster="media/platform.webp" aria-label="Refa grapples to a cyan anchor on a higher platform in Gattu City."></video>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Platform grapple</h3>
+            <p>I built anchor points for the level team to place. The hook carries Refa over the lip of the platform and the camera settles on arrival.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="enemies">
+      <h2>Fighting the Katek</h2>
+      <div class="examples battle">
+        <figure>
+          <a class="frame" href="media/encounter.mp4" aria-label="Enlarge Pursuit and positioning" data-loop="media/encounter.mp4">
+            <video muted loop playsinline preload="none" poster="media/encounter.webp" aria-label="Refa engages Katek soldiers in an early gameplay build."></video>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Pursuit and positioning</h3>
+            <p>I worked on how Katek chase Refa, turn around obstacles, and commit to attacks. They check their jump path and landing space before following her between platforms.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/execution.webp" aria-label="Enlarge Finisher camera">
+            <img src="media/execution.webp" loading="lazy" alt="A side-angle execution camera test with Refa and a Katek soldier.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Finisher camera</h3>
+            <p>I paired the fighters’ animations and added a chance of a close side shot. If a wall blocks the camera, it tries the other side before falling back to the gameplay view.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="examples wide">
+        <figure>
+          <a class="frame" href="media/kunai.gif" aria-label="Enlarge Kunai interrupts" data-loop="media/kunai.gif">
+            <img src="media/kunai.webp" loading="lazy" alt="A thrown kunai interrupts a soldier’s sword attack.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Kunai interrupts</h3>
+            <p>A clean hit interrupts an attack. A cyan trail makes the projectile easy to follow, and sparks mark the impact. Guards and walls can stop it.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/knockback.gif" aria-label="Enlarge Wall impact vs. open ground" data-loop="media/knockback.gif">
+            <img src="media/knockback.webp" loading="lazy" alt="Side-by-side tests of a wall collision and an open-ground knockdown.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Wall impact vs. open ground</h3>
+            <p>I tuned the knockback per strike and gave finishers extra force. A soldier who hits a wall rebounds, hangs for a moment, then slides down.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="interface">
+      <h2>Menus, tutorials, and HUD</h2>
+      <p>These are development captures from different builds. The movement tutorial uses an early character placeholder, and the health display shows the later Aura system.</p>
+      <div class="examples interface">
+        <figure>
+          <a class="frame" href="media/menu.webp" aria-label="Enlarge Main menu">
+            <img src="media/menu.webp" loading="lazy" alt="In-engine main menu with Refa overlooking the city.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Main menu</h3>
+            <p>I staged the opening camera move, animated the logo, and connected the menu to a scrolling credits sequence.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/pause.webp" aria-label="Enlarge Pause menu">
+            <img src="media/pause.webp" loading="lazy" alt="The pause menu over a blurred gameplay scene.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Pause menu</h3>
+            <p>I built the pause flow and input handling for resuming, restarting, and leaving a run.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/tutorial.webp" aria-label="Enlarge Tutorials">
+            <img src="media/tutorial.webp" loading="lazy" alt="Early movement tutorial with keyboard prompts and live task counts.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Tutorials</h3>
+            <p>My tutorial cards track actions as the player performs them. The button prompts change when the player switches between keyboard and controller.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/health.webp" aria-label="Enlarge Health and Aura">
+            <img src="media/health.webp" loading="lazy" alt="A Blueprint test of the five-part health bar, Aura meter, and healing prompt.">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption>
+            <h3>Health and Aura</h3>
+            <p>I drew Refa’s HUD portrait and built the segmented gauges. Soul orbs fill the Aura meter. One segment can restore two health segments or fund a finisher.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="art">
+      <h2>Character and weapon design</h2>
+      <p>I used the character sheets to show how Refa’s scarf and mechanical arm fit together, and how the plates overlap on a Katek soldier. The cyan and red accents carry through to their weapons and effects.</p>
+      <div class="concepts">
+        <figure>
+          <a class="frame" href="media/refa-concept.webp" aria-label="Enlarge Refa">
+            <img src="media/refa-concept.webp" alt="Full-body concept of Refa holding her katana." loading="lazy">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption><h3>Refa</h3></figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="../../images/Refa3dsheet.png" aria-label="Enlarge Refa turnaround">
+            <img src="../../previews/Refa3dsheet.webp" alt="Grayscale front, side, three-quarter, and back views." loading="lazy">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption><h3>Refa turnaround</h3></figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="../../images/Katek.png" aria-label="Enlarge Katek soldier">
+            <img src="../../previews/Katek.webp" alt="Armored soldier with a red visor and glowing sword." loading="lazy">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption><h3>Katek soldier</h3></figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="../../images/Katek3dSheet.png" aria-label="Enlarge Katek turnaround">
+            <img src="../../previews/Katek3dSheet.webp" alt="Front, side, and rear views showing the armor construction." loading="lazy">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption><h3>Katek turnaround</h3></figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="../../images/Refa Portrait.png" aria-label="Enlarge Portrait study">
+            <img src="../../previews/Refa Portrait.webp" alt="Refa’s face, teal hair, and crystal hairpiece." loading="lazy">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption><h3>Portrait study</h3></figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="../../images/RefaMidPortrait.png" aria-label="Enlarge Guard pose">
+            <img src="../../previews/RefaMidPortrait.webp" alt="Refa raising her armored forearm." loading="lazy">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption><h3>Guard pose</h3></figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/organ-metal.webp" aria-label="Enlarge Organ Metal">
+            <img src="media/organ-metal.webp" alt="Segmented white arm with a cyan inset." loading="lazy">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption><h3>Organ Metal</h3></figcaption>
+        </figure>
+        <figure>
+          <a class="frame" href="media/katana.webp" aria-label="Enlarge Katana">
+            <img src="media/katana.webp" alt="Sword design with a glowing cyan edge." loading="lazy">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
+          </a>
+          <figcaption><h3>Katana</h3></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="chapter team">
+      <h2>Team credits</h2>
+      <p>Aura Cayden is an XAQT Studios team project created and directed by Alvin D. Walcott Jr.</p>
+      <details>
+        <summary>Project roles</summary>
+        <dl>
+          <dt>Game design, story, and direction</dt><dd>Alvin D. Walcott Jr.</dd>
+          <dt>Gameplay and level design</dt><dd>Alvin D. Walcott Jr., James Larsen, Markise Wilson</dd>
+          <dt>Combat animation and rigging</dt><dd>Alvin D. Walcott Jr.</dd>
+          <dt>Gameplay and combat Blueprints</dt><dd>Alvin D. Walcott Jr., Kern Mitchell, Siraj Khalid</dd>
+          <dt>Systems, AI, and technical testing</dt><dd>Kern Mitchell, Siraj Khalid</dd>
+          <dt>Character design</dt><dd>James Larsen, Siraj Khalid</dd>
+          <dt>3D characters and environments</dt><dd>James Larsen, Paul Suh</dd>
+          <dt>Visual effects</dt><dd>James Larsen, Markise Wilson, Siraj Khalid</dd>
+          <dt>Puzzles and gameplay testing</dt><dd>James Larsen</dd>
+          <dt>Music</dt><dd>Aiden D. Walcott, Paul Suh</dd>
+          <dt>Sound design and implementation</dt><dd>Elise Tucker, Paul Suh</dd>
+        </dl>
+      </details>
+    </section>
+  </main>
+  <dialog id="showcase" aria-labelledby="caption">
+    <div class="viewer-top">
+      <span id="position"></span>
+      <button class="motion" hidden>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8z"/></svg>
+        <span>Pause loops</span>
+      </button>
+      <button class="circle close" aria-label="Close viewer" autofocus><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <button class="circle previous" aria-label="Previous example"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+    <div class="stage"></div>
+    <button class="circle next" aria-label="Next example"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+    <div class="art-info" aria-live="polite"><h2 id="caption"></h2></div>
+  </dialog>
+
+  <footer class="wrap site-footer">
+    <span>© <span id="year"></span> Siraj Khalid</span>
+    <a href="mailto:sirajkhalid10@gmail.com">sirajkhalid10@gmail.com</a>
+    <a href="https://www.linkedin.com/in/sirajkhalid/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="circle" href="#top" aria-label="Back to top"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>

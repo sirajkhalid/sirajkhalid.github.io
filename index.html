@@ -1,198 +1,140 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
   <title>Siraj Khalid — Concept Artist</title>
-  <meta name="description" content="Portfolio of concept artist Siraj Khalid: characters, portraits, creatures, and game work." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#0b0b0b; --fg:#eaeaea; --muted:#9b9b9b; --line:rgba(234,234,234,0.12);
-      --tile-gap:14px; --maxw:1400px; --accent:#eaeaea;
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;opacity:0;transition:opacity .35s ease}
-    body.ready{opacity:1}
-
-    /* Header */
-    .topbar{position:sticky;top:0;z-index:50;backdrop-filter:saturate(150%) blur(8px);background:rgba(11,11,11,0.6);border-bottom:1px solid var(--line)}
-    .wrap{max-width:var(--maxw);margin:0 auto;padding:12px 18px}
-    .header-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .brand h1{margin:0;font-weight:800;letter-spacing:.02em;font-size:22px}
-    .brand .role{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
-
-    /* Nav + hover micro-pop */
-    nav.navlinks{display:flex;align-items:center;gap:10px}
-    .chip,.icon{transition:transform .15s ease, background .2s ease}
-    .chip{display:inline-block;font-size:14px;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--fg);background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18)}
-    .chip[aria-current="page"]{background:rgba(255,255,255,0.12)}
-    .chip:hover{background:rgba(255,255,255,0.12); transform:translateY(-1px) scale(1.02)}
-    .icon{width:34px;height:34px;border-radius:999px;display:grid;place-items:center;text-decoration:none;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18)}
-    .icon:hover{background:rgba(255,255,255,0.12); transform:translateY(-1px) scale(1.02)}
-    .icon svg{width:18px;height:18px;fill:var(--fg)}
-
-    /* Filters */
-    .filters{position:relative;max-width:var(--maxw);margin:12px auto 0;padding:0 18px 10px;display:flex;gap:8px;flex-wrap:wrap}
-    .filter-btn{border:1px solid var(--line);background:rgba(255,255,255,0.04);color:var(--fg);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:13px}
-    .filter-btn[aria-pressed="true"]{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25)}
-    .filter-spacer{flex:1}
-    .filter-underline{position:absolute;height:2px;background:var(--fg);opacity:.35;border-radius:2px;left:18px;bottom:2px;width:0;transition:left .25s ease,width .25s ease}
-
-    /* Grid */
-    main{max-width:var(--maxw);margin:8px auto 60px;padding:0 18px}
-    .grid{column-count:1;column-gap:var(--tile-gap)}
-    @media (min-width:600px){.grid{column-count:2}}
-    @media (min-width:900px){.grid{column-count:3}}
-    @media (min-width:1200px){.grid{column-count:4}}
-
-    .tile{break-inside:avoid;margin:0 0 var(--tile-gap);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#111;opacity:0;transform:translateY(8px) scale(.99);transition:opacity .45s ease, transform .45s ease}
-    .tile.in-view{opacity:1; transform:translateY(0) scale(1)}
-    .tile button{display:block;padding:0;border:0;background:transparent;width:100%;cursor:zoom-in}
-    .tile img{display:block;width:100%;height:auto;object-fit:cover;filter:contrast(1.02);transition:transform .25s ease}
-    .tile:hover img{transform:scale(1.02)}
-    .cap{padding:10px 12px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
-
-    /* Lightbox */
-    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100}
-    .lightbox.open{display:flex}
-    .lb-img{max-width:92vw;max-height:86vh;border-radius:16px;border:1px solid rgba(234,234,234,0.15);transform:scale(.98);opacity:0;transition:transform .25s ease, opacity .25s ease}
-    .lightbox.open .lb-img{transform:scale(1); opacity:1}
-    .lb-ui{position:fixed;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
-    .lb-btn{pointer-events:auto;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);color:var(--fg);backdrop-filter:blur(6px);border-radius:999px;width:44px;height:44px;display:grid;place-items:center;margin:0 16px;cursor:pointer}
-    .lb-btn:hover{background:rgba(255,255,255,0.12)}
-    .lb-close{position:fixed;top:14px;right:14px}
-    .lb-cap{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);color:var(--fg);font-size:14px;opacity:.85;text-align:center;padding:6px 10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);border-radius:10px}
-    .lb-desc{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);color:var(--fg);font-size:13px;opacity:.85;text-align:center;max-width:min(92vw,1000px);padding:8px 12px;white-space:pre-wrap;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);border-radius:10px}
-
-    /* Footer */
-    footer{max-width:var(--maxw);margin:40px auto;padding:0 18px;color:var(--muted);font-size:13px}
-    footer a{color:var(--fg);text-decoration:none;border-bottom:1px dotted rgba(234,234,234,0.3)}
-
-    /* small fade for rebuilds */
-    .fade-in{animation:fade .22s ease}
-    @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
-  </style>
+  <meta name="description" content="Character design, cinematic studies, portraits, and game art by Siraj Khalid, a concept artist and illustrator in Arlington, Virginia.">
+  <link rel="icon" href="monogram.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+  <script src="gallery.js" defer></script>
 </head>
-<body>
-  <header class="topbar">
-    <div class="wrap header-row">
-      <div class="brand">
-        <div>
-          <h1>Siraj Khalid</h1>
-          <span class="role">Concept Artist</span>
-        </div>
-      </div>
-
-      <nav class="navlinks" aria-label="Primary">
-        <a class="chip" href="/" aria-current="page">Home</a>
-        <a class="chip" href="/about.html">About</a>
-        <a class="chip" href="/resume.html">Resume</a>
-        <a class="chip" href="/contact.html">Contact</a>
-		<a class="chip" href="/scripting">Games</a>
-        <!--<a class="icon" href="sirajkhalid.com" target="_blank" rel="noopener noreferrer" aria-label="ArtStation">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 14H4z"/></svg>
-        </a>-->
-        <a class="icon" href="https://www.linkedin.com/in/sirajkhalid/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-9.79 16H6.2V10.2h3.01V19ZM7.7 8.97a1.74 1.74 0 1 1 0-3.49 1.74 1.74 0 0 1 0 3.49ZM19 19h-3v-4.49c0-1.07-.02-2.45-1.49-2.45-1.49 0-1.72 1.16-1.72 2.37V19Z"/></svg>
-        </a>
+<body id="top" class="home">
+  <a class="skip" href="#work">Skip to artwork</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" aria-label="Siraj Khalid, portfolio">
+        <h1 class="name">Siraj Khalid</h1>
+        <span class="role">Concept Artist</span>
+      </a>
+      <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h20M2 16h20"/></svg>
+      </button>
+      <nav aria-label="Main" id="navigation">
+        <a href="index.html" aria-current="page">Portfolio</a>
+        <a href="scripting/index.html">Games</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
       </nav>
-    </div>
-
-    <!-- Filters -->
-    <div class="filters">
-		<button class="filter-btn" data-filter="all">All</button>
-		<button class="filter-btn" data-filter="game">Game Work</button>
-		<button class="filter-btn" data-filter="personal">Personal Work</button>
-
-      <span class="filter-spacer"></span>
-      <div class="filter-underline" id="filterUnderline"></div>
+      <a class="contact-link" href="contact.html">Contact <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     </div>
   </header>
 
-  <main>
-    <div id="grid" class="grid" aria-live="polite"></div>
+  <main id="main" class="portfolio">
+    <section class="wrap gallery" id="work" aria-label="Artwork">
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter artwork">
+          <button data-filter="all" aria-pressed="false">All</button>
+          <button data-filter="game" aria-pressed="true">Game Work</button>
+          <button data-filter="personal" aria-pressed="false">Personal Work</button>
+        </div>
+        <button id="shuffle" aria-label="Shuffle artwork" title="Shuffle artwork">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c1.7 0 3.1-1.4 4.5-3.1m5-6C16 7 17 6 19 6h2m-3-3 3 3-3 3"/></svg>
+        </button>
+        <div class="layouts" role="group" aria-label="Gallery layout">
+          <button aria-label="Grid" title="Grid" data-layout="grid" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></button>
+          <button aria-label="Masonry" title="Masonry" data-layout="masonry" aria-pressed="true"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v10H3zM3 17h7v4H3zM14 3h7v4h-7zM14 11h7v10h-7z"/></svg></button>
+        </div>
+      </div>
+      <div id="gallery" class="masonry"></div>
+      <noscript>Enable JavaScript to browse the gallery. You can also visit my <a href="scripting/index.html">games</a> and <a href="about.html">about page</a>.</noscript>
+    </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p>© <span id="year"></span> Siraj Khalid.
-        Contact: <a href="mailto:sirajkhalid10@gmail.com">sirajkhalid10@gmail.com</a>
-        · <a href="https://www.linkedin.com/in/sirajkhalid/" target="_blank" rel="noreferrer noopener">LinkedIn</a> 
-      </p>
-    </div>
+  <footer class="wrap site-footer">
+    <span>© <span id="year"></span> Siraj Khalid</span>
+    <a href="mailto:sirajkhalid10@gmail.com">sirajkhalid10@gmail.com</a>
+    <a href="https://www.linkedin.com/in/sirajkhalid/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a class="circle" href="#top" aria-label="Back to top"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
   </footer>
-
-  <!-- Lightbox -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
-    <button class="lb-btn lb-close" title="Close (Esc)" aria-label="Close">✕</button>
-    <img id="lb-img" class="lb-img" alt="Artwork" />
-    <div class="lb-ui">
-      <button class="lb-btn" id="prev" title="Previous (←)" aria-label="Previous">⟨</button>
-      <button class="lb-btn" id="next" title="Next (→)" aria-label="Next">⟩</button>
+  <dialog id="viewer" aria-labelledby="art-title">
+    <div class="viewer-top">
+      <span id="position"></span>
+      <a class="circle" id="original" target="_blank" rel="noopener" aria-label="Open full-size image in new tab" title="Open original"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="circle" id="close" aria-label="Close viewer" autofocus><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </div>
-    <div id="lb-cap" class="lb-cap"></div>
-    <div id="lb-desc" class="lb-desc" hidden></div>
-  </div>
+    <button class="circle previous" aria-label="Previous artwork"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+    <div class="stage"><img alt=""></div>
+    <button class="circle next" aria-label="Next artwork"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+    <div class="art-info" aria-live="polite">
+      <h2 id="art-title"></h2>
+      <p id="description"></p>
+      <div id="frames" role="group" aria-label="Artwork versions"></div>
+    </div>
+  </dialog>
 
   <script>
-    document.addEventListener('DOMContentLoaded', ()=>document.body.classList.add('ready'));
-
-    // 1) MASTER LIST
     const itemsAll = [
-      { src:"images/euphoria-1.png", title:"Euphoria", category:"personal" },
-      { src:"images/euphoria-2.png", title:"Euphoria", category:"personal" },
-      { src:"images/Elf-wip.png", title:"Elf", category:"game" },
-      { src:"images/Sylvia-Action.png", title:"Sylvia", category:"game" },
-      { src:"images/Gracie1.png", title:"Gracie", category:"personal" },
-      { src:"images/Gracie2.png", title:"Gracie", category:"personal" },
-      { src:"images/kendall1.jpg", title:"Kendall", category:"personal" },
-      { src:"images/bladerunner.jpg", title:"Blade Runner", category:"personal" },
-      { src:"images/neon.png", title:"Lights", category:"personal" },
-      { src:"images/hair.jpg", title:"Braid", category:"personal" },
-      { src:"images/girl1.png", title:"Portrait", category:"personal" },
-      { src:"images/dua1.png", title:"Dua", category:"personal" },
-      { src:"images/KenBike.png", title:"Bike", category:"personal" },
-      { src:"images/KenWhiteDress.png", title:"White Dress", category:"personal" },
-      { src:"images/AnimeSky.png", title:"Starry Night", category:"personal" },
-      { src:"images/CaptainMarvel.png", title:"Captain Marvel", category:"personal" },
-	  { src:"images/StillLife.png", title:"Still Life", category:"personal" },
+      { src:"images/AuraCaydenLogo.png", title:"Aura Cayden — Logo", alt:"Silver and cyan lettering surrounded by pink petals.", ratio:"2420/717", category:"game", logo:true },
+      { src:"images/Background_basic.png", title:"Neon City", alt:"Pink petals drift between neon-lit buildings beneath a dark sky.", ratio:"1683/2420", category:"game" },
+      { src:"images/Katek.png", title:"Katek", alt:"Katek in black plate armor with a red visor and a glowing sword.", ratio:"1668/2420", category:"game", contain:true },
+      { src:"images/Katek3dSheet.png", title:"Katek — Character Turnaround", alt:"Front, side, and back views of Katek’s segmented armor.", ratio:"1973/1668", category:"game", contain:true },
+      { src:"images/Refa Portrait.png", title:"Refa — Portrait", alt:"A study of Refa’s face with teal hair and luminous crystal ornaments.", ratio:"1660/2420", category:"game" },
+      { src:"images/Refa.png", title:"Refa", alt:"Refa holding a sword upright in front of her face, a dark scarf trailing behind her.", ratio:"2420/1668", category:"game", contain:true },
+      { src:"images/Refa3dsheet.png", title:"Refa — Character Turnaround", alt:"Four grayscale views of Refa’s outfit, shoulder armor, and scarf.", ratio:"2420/1668", category:"game", contain:true },
+      { src:"images/RefaMidPortrait.png", title:"Refa — Guard Pose", alt:"Refa looking over her raised armored forearm.", ratio:"1893/1882", category:"game" },
+      { src:"images/xaqt-logo.png", title:"XAQT Studios — Logo", alt:"A red geometric symbol beside the black XAQT Studios wordmark.", ratio:"1767/655", category:"game", logo:true, background:"transparent" },
+      { src:"images/Elf-wip.png", title:"Elf", alt:"An elf in green and gold armor, painted in broad strokes of ochre.", ratio:"1283/1668", category:"game" },
+      { src:"images/euphoria-1.png", title:"Euphoria", alt:"Blue-lit close-up of a woman with red eye makeup and reflected lights.", ratio:"1920/1319", category:"personal" },
+      { src:"images/dua1.png", title:"Dua", alt:"A woman with her hand against her cheek in warm red light.", ratio:"1747/2388", category:"personal" },
+      { src:"images/Jinx.png", title:"Jinx", alt:"A blue-haired character with long braids and a wary expression.", ratio:"1256/1668", category:"game" },
+      { src:"images/Sylvia-Action.png", title:"Sylvia", alt:"Line drawing of a horned warrior lunging forward with a knife.", ratio:"1668/2497", category:"game" },
+      { src:"images/neon.png", title:"Lights", alt:"A woman in profile beneath the glowing lights of a fairground.", ratio:"1634/2388", category:"personal" },
+      { src:"images/bladerunner.jpg", title:"Blade Runner", alt:"A giant pink hologram reaching toward a lone figure on a walkway.", ratio:"1920/1128", category:"personal" },
+      { src:"images/AnyaEvertree.png", title:"Anya Evertree", alt:"A young woman in a green cloak with a white streak in her hair.", ratio:"1472/1639", category:"game", desc:"An original character from my game story." },
+      { src:"images/EliraVayne.png", title:"Elira Vayne", alt:"A warrior in weathered bronze armor and a brown cloak.", ratio:"1518/1437", category:"game", desc:"An original character from my game story." },
+      { src:"images/AnimeSky.png", title:"Starry Night", alt:"A short-haired character looking down against a starry blue sky.", ratio:"2079/1668", category:"personal" },
+      { src:"images/CliveDeymar.png", title:"Clive Deymar", alt:"Side profile of a hooded man in muted olive tones.", ratio:"1072/1118", category:"game", desc:"An original character from my game story." },
+      { src:"images/Gracie2.png", title:"Gracie", alt:"A woman in a black top with her arms raised behind her head.", ratio:"1785/2226", category:"personal" },
+      { src:"images/euphoria-2.png", title:"Euphoria", alt:"A distressed woman in a bathtub lit by violet light.", ratio:"1920/1150", category:"personal" },
+      { src:"images/Feral.png", title:"Feral", alt:"A red-scaled dragon warrior in heavy armor holding a sword.", ratio:"1645/1827", category:"game", desc:"Character design for my senior capstone." },
+      { src:"images/Gracie1.png", title:"Gracie", alt:"Close-up portrait of a woman with short dark hair in a white shirt.", ratio:"1623/2318", category:"personal" },
+      { src:"images/kendall1.jpg", title:"Kendall", alt:"A figure in a blue outfit leaning back on her hands.", ratio:"1920/1401", category:"personal" },
+      { src:"images/hair.jpg", title:"Braid", alt:"Back view of a woman with a long blonde braid.", ratio:"1632/1990", category:"personal" },
+      { src:"images/girl1.png", title:"Portrait", alt:"A woman in a black shirt looking toward the light.", ratio:"1704/1842", category:"personal" },
+      { src:"images/KenBike.png", title:"Bike", alt:"A woman in a yellow top looking over her shoulder on a bicycle.", ratio:"1861/2248", category:"personal" },
+      { src:"images/KenWhiteDress.png", title:"White Dress", alt:"A seated woman in a white gown with a long train.", ratio:"2363/1936", category:"personal" },
+      { src:"images/CaptainMarvel.png", title:"Captain Marvel", alt:"A blonde superhero in a metallic green suit.", ratio:"1596/2388", category:"personal" },
+	  { src:"images/StillLife.png", title:"Still Life", alt:"A painted still life of three character figures.", ratio:"2000/1340", category:"personal" },
 	  /*{ src:"images/Dietz.png", title:"Girl", category:"personal" },*/
-	  { src:"images/NecromancerTransparent.png", title:"Necromancer", category:"game" },
-	  { src:"images/LaksikaVijana2.png", title:"Girl", category:"personal" },
-	  { src:"images/EvaLys2.png", title:"Tennis", category:"personal" },
-	  { src:"images/EliraVayne.png", title:"Elira Vayne", category:"game", desc:"Character I created for my own game story" },
-	  { src:"images/CliveDeymar.png", title:"Clive Deymar", category:"game", desc:"Character I created for my own game story" },
-	  { src:"images/AnyaEvertree.png", title:"Anya Evertree", category:"game", desc:"Character I created for my own game story" },
-      { src:"images/Feral.png", title:"Feral", category:"game", desc:"Character art for senior capstone" },
-      { src:"images/BloatedCorpse.png", title:"Bloated Corpse", category:"game", desc:"Quick portrait for capstone" },
-	  { src:"images/Jinx.png", title:"Jinx", category:"game" },
+	  { src:"images/NecromancerTransparent.png", title:"Necromancer", alt:"A hooded skull with glowing red eyes.", ratio:"1191/1200", category:"game" },
+	  { src:"images/LaksikaVijana2.png", title:"Girl", alt:"A seated woman in pale jeans and a white T-shirt.", ratio:"2197/2420", category:"personal" },
+	  { src:"images/EvaLys2.png", title:"Tennis", alt:"A tennis player crouching to return a shot.", ratio:"1854/1555", category:"personal" },
+      { src:"images/BloatedCorpse.png", title:"Bloated Corpse", alt:"A decaying face in deep green shadows.", ratio:"1304/1107", category:"game", desc:"A portrait study for my senior capstone." },
 	  /*{ src:"images/anushaskhan.png", title:"Girl", category:"personal" },*/
 
-      { title:"Winged Horror", thumb:"images/wingedhorror.png", category:"game", desc:"Creature for capstone",
+      { title:"Winged Horror", thumb:"images/wingedhorror.png", alt:"A blue skeletal creature with spread bat wings and long claws.", ratio:"1954/1584", category:"game", desc:"Creature for capstone",
         frames:[
-          {src:"images/wingedhorror-line.png", label:"Lineart"},
+          {src:"images/wingedhorror-line.png", label:"Line art"},
           {src:"images/wingedhorror-wip.png",  label:"In-progress"},
           {src:"images/wingedhorror.png",      label:"Final"}
         ]},
 		
-		{ title:"Gracie", thumb:"images/Gracie3Trans.png", category:"personal", desc:"Portrait",
+		{ title:"Gracie", thumb:"images/Gracie3Trans.png", alt:"A portrait in soft violet light of a woman wearing a white top.", ratio:"1741/2420", category:"personal", desc:"Portrait",
         frames:[
-          {src:"images/Gracie3Trans.png", label:"Portrait"},
+          {src:"images/Gracie3Trans.png", label:"Portrait cutout"},
           {src:"images/Gracie3.png",  label:"Portrait"}
         ]},
 		
-		{ title:"Marta", thumb:"images/MartaKostyuk2.png", category:"personal",
+		{ title:"Marta", thumb:"images/MartaKostyuk2.png", alt:"A tennis player in red preparing to swing her racket.", ratio:"1264/1194", category:"personal",
         frames:[
           {src:"images/MartaKostyuk.png"},
           {src:"images/MartaKostyuk2.png"}
         ]},
 		
-		{ title:"Girl", thumb:"images/LaksikaVijana1.png", category:"personal",
+		{ title:"Girl", thumb:"images/LaksikaVijana1.png", alt:"A front-facing portrait of a woman with long dark hair.", ratio:"1266/1235", category:"personal",
         frames:[
           {src:"images/LaksikaVijana3.png"},
           {src:"images/LaksikaVijana1.png"}
@@ -210,7 +152,7 @@
           {src:"images/Dietz4.png",  label:"Close up"}
         ]},*/
 		
-	  { title:"Eva", thumb:"images/EvaLysBG.png", category:"personal",
+	  { title:"Eva", thumb:"images/EvaLysBG.png", alt:"A player in a white cap swinging her racket on a clay court.", ratio:"1575/1934", category:"personal",
         frames:[
           {src:"images/EvaLysBG.png"},
           {src:"images/EvaLysNoBG.png"}
@@ -222,9 +164,9 @@
           {src:"images/Warrior.png"}
         ]},*/
 
-      { title:"Sylvia", thumb:"images/sylvia.png", category:"game",
+      { title:"Sylvia", thumb:"images/sylvia.png", alt:"A horned woman with pointed ears and red eyes.", ratio:"1546/2340", category:"game",
         frames:[
-          {src:"images/sylvia-line.png", label:"Lineart"},
+          {src:"images/sylvia-line.png", label:"Line art"},
           {src:"images/sylvia-wip.png",  label:"In-progress"},
           {src:"images/sylvia.png",      label:"Final"}
         ]},
@@ -237,33 +179,33 @@
           {src:"images/Logo-3.png", label:"Final"}
         ]}, */
 		
-	  { title:"The Thorn Crown", thumb:"images/TheThornCrown.png", category:"game", desc:"poster I made for a class assignment",
+	  { title:"The Thorn Crown", thumb:"images/TheThornCrown.png", alt:"Fantasy poster featuring three adventurers and a white crown emblem.", ratio:"1296/1728", category:"game", desc:"Poster design for a class assignment.",
         frames:[
-          {src:"images/TheThornCrown.png", label:"Background was not created by me, it was created by: Ylann Braunschweiger artstation: miscal"},
-          {src:"images/TheThornCrownNoBG.png", label:"Poster"}
+          {src:"images/TheThornCrown.png", label:"Final", desc:"Poster design for a class assignment. Background by Ylann Braunschweiger (miscal on ArtStation)."},
+          {src:"images/TheThornCrownNoBG.png", label:"Without background"}
         ]},
 
-      { title:"Amelia", thumb:"images/Amelia.png", category:"game",
+      { title:"Amelia", thumb:"images/Amelia.png", alt:"A silver-haired elf painted in shades of violet.", ratio:"1766/2217", category:"game",
         frames:[
           {src:"images/Amelia-wip.png", label:"In-progress"},
           {src:"images/Amelia.png",     label:"Final"},
-          {src:"images/Amelia_2.gif",   label:"GIF"}
+          {src:"images/Amelia_2.gif",   label:"Animation"}
         ]},
 
-      { title:"Callus", thumb:"images/Callus.png", category:"game",
+      { title:"Callus", thumb:"images/Callus.png", alt:"A hooded spellcaster in blue holding a flame in one hand.", ratio:"2147/2723", category:"game",
         frames:[
-          {src:"images/Callus.png",    label:"Callus"},
-          {src:"images/CallusGIF.gif", label:"Callus GIF", desc:"Animation for capstone game"}
+          {src:"images/Callus.png",    label:"Painting"},
+          {src:"images/CallusGIF.gif", label:"Animation", desc:"Animation for capstone game"}
         ]},
 
-      { title:"Guard", thumb:"images/Guard1.jpg", category:"game",
+      { title:"Guard", thumb:"images/Guard1.jpg", alt:"A skeleton guard holding a sword and wearing plate armor.", ratio:"1506/2420", category:"game",
         frames:[
-          {src:"images/Guard-line.png", label:"Lineart"},
+          {src:"images/Guard-line.png", label:"Line art"},
           {src:"images/Guard-wip.png",  label:"In-progress"},
           {src:"images/Guard1.jpg",     label:"Final"}
         ]},
 		
-	  { title:"Ester", thumb:"images/EsterBG.png", category:"personal",
+	  { title:"Ester", thumb:"images/EsterBG.png", alt:"A woman in a white blouse looking over her shoulder.", ratio:"2232/2420", category:"personal",
         frames:[
           {src:"images/EsterBG.png"},
           {src:"images/EsterNoBG.png"},
@@ -276,199 +218,14 @@
           {src:"images/CompanyLogo.png",  label:"Company Logo"}
         ]},*/
 		
-      { title:"Stryker", thumb:"images/Stryker.png", category:"game",
+      { title:"Stryker", thumb:"images/Stryker.png", alt:"Monochrome portrait of a bald, bearded warrior in dark armor.", ratio:"1590/2333", category:"game",
         frames:[
-          {src:"images/Stryker-line.png", label:"Lineart"},
+          {src:"images/Stryker-line.png", label:"Line art"},
           {src:"images/Stryker.png",      label:"Final"}
         ]}
 
     ];
-
-    // 2) BUILD GRID
-    const grid = document.getElementById('grid');
-    let currentList = itemsAll.slice(); 
-
-    function renderTile(it, i){
-      const tile = document.createElement('figure');
-      tile.className = 'tile fade-in';
-      tile.dataset.category = it.category || 'personal';
-
-      const btn = document.createElement('button');
-      btn.setAttribute('aria-label', `Open image ${i+1}`);
-
-      const img = document.createElement('img');
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.alt = it.title || `Artwork ${i+1}`;
-      img.src = it.thumb || it.src || (it.frames ? it.frames[it.frames.length-1].src : "");
-      btn.appendChild(img);
-      btn.addEventListener('click', () => openLightbox(i));
-
-      const cap = document.createElement('figcaption');
-      cap.className = 'cap';
-      const left = document.createElement('span'); left.textContent = it.title || '';
-      const right = document.createElement('span');
-      const cat = it.category ? it.category[0].toUpperCase()+it.category.slice(1) : '';
-      right.textContent = cat; right.style.opacity = .6;
-
-      cap.appendChild(left); cap.appendChild(right);
-      tile.appendChild(btn);
-      if (it.title) tile.appendChild(cap);
-      return tile;
-    }
-
-    function observeReveal(el){
-      const io = new IntersectionObserver((entries, obs)=>{
-        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); obs.unobserve(e.target);} });
-      }, {rootMargin:"0px 0px -10% 0px", threshold:.1});
-      io.observe(el);
-    }
-
-    function buildGrid(list){
-      grid.innerHTML = '';
-      const frag = document.createDocumentFragment();
-      list.forEach((it, i)=>{
-        const tile = renderTile(it, i);
-        frag.appendChild(tile);
-        requestAnimationFrame(()=>observeReveal(tile));
-      });
-      grid.appendChild(frag);
-    }
-
-    // initial render
-    buildGrid(currentList);
-
-    // 3) FILTERS 
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const underline = document.getElementById('filterUnderline');
-
-    function moveUnderline(btn){
-      const rect = btn.getBoundingClientRect();
-      const parent = btn.parentElement.getBoundingClientRect();
-      const left = rect.left - parent.left + 18;
-      underline.style.left = left + 'px';
-      underline.style.width = rect.width + 'px';
-    }
-
-	function getInitialFilter() {
-	  // If already visited index.html in this session, show all
-	  if (sessionStorage.getItem('visitedIndex')) {
-		return 'all';
-	  }
-
-	  // First visit only
-	  sessionStorage.setItem('visitedIndex', 'true');
-	  return 'game';
-	}
-
-    function applyFilter(kind){
-      document.querySelector('.filter-btn[aria-pressed="true"]')?.setAttribute('aria-pressed','false');
-      const active = document.querySelector(`.filter-btn[data-filter="${kind}"]`);
-      active?.setAttribute('aria-pressed','true');
-      if (active) moveUnderline(active);
-
-      currentList = (kind==='all') ? itemsAll.slice() : itemsAll.filter(it => (it.category||'') === kind);
-      buildGrid(currentList);  // rebuild -> columns pack, no holes
-    }
-
-    filterButtons.forEach(b => b.addEventListener('click', ()=>applyFilter(b.dataset.filter)));
-    requestAnimationFrame(()=>{ const first = document.querySelector('.filter-btn[aria-pressed="true"]'); if (first) moveUnderline(first); });
-    applyFilter(getInitialFilter());
-
-    // reposition underline on resize
-    window.addEventListener('resize', ()=>{
-      const active = document.querySelector('.filter-btn[aria-pressed="true"]');
-      if (active) moveUnderline(active);
-    });
-
-    // 4) LIGHTBOX
-    const lb = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lb-img');
-    const lbCap = document.getElementById('lb-cap');
-    const lbDesc = document.getElementById('lb-desc');
-    const closeBtn = document.querySelector('.lb-close');
-    const prevBtn = document.getElementById('prev');
-    const nextBtn = document.getElementById('next');
-
-    let index = 0, frameIndex = 0, slideshowTimer = null;
-    const FRAME_INTERVAL_MS = 1600;
-
-    function showFrame() {
-      const it = currentList[index];
-      let imgSrc = "", altText = "", stepsText = "", labelText = "", descText = "";
-      if (it.frames && it.frames.length) {
-        const f = it.frames[frameIndex];
-        imgSrc = f.src;
-        altText = it.title ? `${it.title} — ${f.label || `Step ${frameIndex+1}`}` : (f.label || 'Artwork step');
-        stepsText = `${frameIndex + 1}/${it.frames.length}`;
-        labelText = f.label ? ` • ${f.label}` : "";
-        descText = f.desc || it.desc || "";
-      } else {
-        imgSrc = it.src;
-        altText = it.title || 'Artwork';
-        descText = it.desc || "";
-      }
-      lbImg.src = imgSrc;
-      lbImg.alt = altText;
-      lbCap.textContent = `${it.title || ''}${it.title ? ' — ' : ''}${stepsText}${labelText}`;
-      if (descText) { lbDesc.textContent = descText; lbDesc.hidden = false; }
-      else { lbDesc.textContent = ""; lbDesc.hidden = true; }
-    }
-
-    function startSlideshowIfAny() {
-      clearSlideshow();
-      const it = currentList[index];
-      if (it.frames && it.frames.length > 1) {
-        frameIndex = 0;
-        showFrame();
-        slideshowTimer = setInterval(() => {
-          frameIndex++;
-          if (frameIndex >= it.frames.length) {
-            frameIndex = it.frames.length - 1;
-            clearSlideshow();
-            return;
-          }
-          showFrame();
-        }, FRAME_INTERVAL_MS);
-      } else {
-        showFrame();
-      }
-    }
-
-    function clearSlideshow(){ if (slideshowTimer){ clearInterval(slideshowTimer); slideshowTimer = null; } }
-    function openLightbox(i){ index=i; frameIndex=0; startSlideshowIfAny(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
-    function closeLightbox(){ lb.classList.remove('open'); document.body.style.overflow=''; clearSlideshow(); lbDesc.textContent=""; lbDesc.hidden=true; }
-    function prevArtwork(){ clearSlideshow(); index=(index-1+currentList.length)%currentList.length; frameIndex=0; startSlideshowIfAny(); }
-    function nextArtwork(){ clearSlideshow(); index=(index+1)%currentList.length; frameIndex=0; startSlideshowIfAny(); }
-
-    document.querySelector('.lb-close').addEventListener('click', closeLightbox);
-    prevBtn.addEventListener('click', () => { if (lb.classList.contains('open')) prevArtwork(); });
-    nextBtn.addEventListener('click', () => { if (lb.classList.contains('open')) nextArtwork(); });
-
-    function advanceOnClick() {
-      const it = currentList[index];
-      clearSlideshow(); // keep clicks snappy
-
-      if (it.frames && it.frames.length > 0 && frameIndex < it.frames.length - 1) {
-        frameIndex++;
-        showFrame();
-      } else {
-        // no frames OR last frame → go to next artwork
-        nextArtwork(); // resets frameIndex and restarts slideshow if needed
-      }
-    }
-    document.getElementById('lb-img').addEventListener('click', advanceOnClick);
-
-    document.addEventListener('keydown', (e) => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft')  prevArtwork();
-      if (e.key === 'ArrowRight') nextArtwork();
-    });
-    lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLightbox(); });
-
-    // Footer year
-    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+
 </body>
 </html>
