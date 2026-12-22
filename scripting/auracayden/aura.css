@@ -114,7 +114,7 @@
 .wide .frame { aspect-ratio: 2.35; }
 .interface .frame { aspect-ratio: 2.24; }
 .interface .frame img { object-fit: cover; }
-.interface figure:last-child .frame img { object-fit: contain; }
+.interface .frame.matte img { object-fit: contain; }
 .aura figcaption { padding-top: 14px; }
 .aura h3 { font-size: 17px; font-weight: 650; }
 .aura figcaption p { margin-top: 6px; font-size: 14px; line-height: 1.65; max-width: 65ch; }
