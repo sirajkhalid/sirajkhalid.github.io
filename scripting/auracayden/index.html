@@ -201,7 +201,7 @@
       <div class="examples wide">
         <figure>
           <a class="frame" href="media/kunai.gif" aria-label="Enlarge Kunai interrupts" data-loop="media/kunai.gif">
-            <img src="media/kunai.webp" loading="lazy" alt="A thrown kunai interrupts a soldier’s sword attack.">
+            <img src="media/kunai.webp" loading="lazy" alt="A close-up follows the kunai in flight, then widens as the impact interrupts a Katek’s sword attack.">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
           </a>
           <figcaption>
@@ -210,13 +210,13 @@
           </figcaption>
         </figure>
         <figure>
-          <a class="frame" href="media/knockback.gif" aria-label="Enlarge Wall impact vs. open ground" data-loop="media/knockback.gif">
-            <img src="media/knockback.webp" loading="lazy" alt="Side-by-side tests of a wall collision and an open-ground knockdown.">
+          <a class="frame" href="media/knockback.gif" aria-label="Enlarge Wall impact" data-loop="media/knockback.gif">
+            <img src="media/knockback.webp" loading="lazy" alt="A Katek hits the wall, hangs briefly as sparks fly, then falls to the floor.">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4m0 8v4h-4M4 16v4h4"/></svg>
           </a>
           <figcaption>
-            <h3>Wall impact vs. open ground</h3>
-            <p>I tuned the knockback per strike and gave finishers extra force. A soldier who hits a wall rebounds, hangs for a moment, then slides down.</p>
+            <h3>Wall impact</h3>
+            <p>I swept the Katek’s collision capsule during knockback to detect wall hits. On contact, the system stops the push, turns the Katek away from the wall, and plays the wall-hang animation with impact sparks before gravity takes over.</p>
           </figcaption>
         </figure>
       </div>
