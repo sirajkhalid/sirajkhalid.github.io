@@ -73,6 +73,7 @@ function showExample(index) {
   stage.querySelector('video')?.pause();
   stage.replaceChildren(media);
   stage.classList.toggle('matte', frame.classList.contains('matte'));
+  stage.classList.toggle('bare', frame.classList.contains('bare'));
   viewer.querySelector('#position').textContent = (selected + 1) + ' / ' + frames.length;
   viewer.querySelector('#caption').textContent = frame.closest('figure').querySelector('h3').textContent;
   if (!viewer.open) viewer.showModal();
